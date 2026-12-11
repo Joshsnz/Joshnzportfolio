@@ -1,12 +1,18 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Joshua Skelton — AI / Software Portfolio</title>
+
+  <meta name="description"
+        content="Joshua Skelton — Auckland-based applied AI developer and software engineer. Professional experience in stakeholder discovery, AI applications, workflow automation, computer vision and full-stack software development.">
+
+  <title>Joshua Skelton — Applied AI &amp; Software Engineering</title>
 
   <style>
     :root {
+      color-scheme: dark;
       --bg: #0f1115;
       --panel: #171a20;
       --panel-2: #12161d;
@@ -29,23 +35,49 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(155, 209, 143, 0.08), transparent 34rem),
-        radial-gradient(circle at top right, rgba(155, 209, 143, 0.04), transparent 28rem),
+        radial-gradient(circle at top left,
+          rgba(155, 209, 143, 0.08), transparent 34rem),
+        radial-gradient(circle at top right,
+          rgba(155, 209, 143, 0.04), transparent 28rem),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     main {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 32px 24px 80px;
     }
 
     a {
       color: var(--accent);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    p {
+      margin: 0 0 16px;
+    }
+
+    h1, h2, h3 {
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin: 0 0 18px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
     }
 
     .topbar {
@@ -67,13 +99,13 @@
     .nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
     .nav a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
 
     .nav a:hover {
@@ -86,85 +118,74 @@
 
     .hero-shell {
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(285px, 0.82fr);
-      gap: 28px;
+      grid-template-columns:
+        minmax(0, 1.2fr) minmax(285px, 0.8fr);
+      gap: 30px;
       align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .hero-shell {
-        grid-template-columns: 1fr;
-      }
     }
 
     .eyebrow {
       color: var(--accent);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4.35rem);
+      font-size: clamp(2.5rem, 5vw, 4.35rem);
       line-height: 1.04;
-      margin: 0 0 16px;
+      margin: 0 0 18px;
     }
 
     .hero p {
-      max-width: 890px;
+      max-width: 850px;
       color: var(--muted);
-      font-size: 1.15rem;
+      font-size: 1.08rem;
     }
 
     .hero .hero-focus {
       color: var(--text);
-      font-size: 1.24rem;
-      max-width: 900px;
+      font-size: 1.35rem;
+      font-weight: 500;
     }
 
-    .current-role-banner {
-      border: 1px solid rgba(155, 209, 143, 0.38);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.09), rgba(23, 26, 32, 0.95)),
-        var(--panel);
-      border-radius: 18px;
-      padding: 18px 20px;
+    .location {
+      color: var(--muted-2);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      font-size: 0.95rem;
       margin-top: 24px;
-      max-width: 920px;
     }
 
-    .current-role-banner .tagline {
-      margin-bottom: 7px;
-    }
-
-    .current-role-banner h2 {
-      font-size: 1.16rem;
-      margin: 0 0 8px;
-      color: var(--text);
-    }
-
-    .current-role-banner p {
-      color: var(--muted);
-      font-size: 1.02rem;
-      margin-bottom: 0;
-    }
-
-    .current-role-banner .actions {
-      margin-top: 16px;
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
     }
 
     .hero-proof {
       border: 1px solid rgba(155, 209, 143, 0.34);
       background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.08), rgba(23, 26, 32, 0.94)),
+        linear-gradient(135deg,
+          rgba(155, 209, 143, 0.08),
+          rgba(23, 26, 32, 0.94)),
         var(--panel);
       border-radius: 20px;
       padding: 22px;
     }
 
     .hero-proof h2 {
-      font-size: 1.05rem;
-      margin: 0 0 14px;
+      font-size: 1.12rem;
+      margin: 0 0 16px;
     }
 
     .proof-list {
@@ -176,42 +197,28 @@
       border: 1px solid var(--border);
       background: rgba(16, 19, 24, 0.78);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px;
     }
 
     .proof-item strong {
       display: block;
       color: var(--text);
-      line-height: 1.25;
-      margin-bottom: 4px;
+      line-height: 1.3;
+      margin-bottom: 5px;
     }
 
     .proof-item span {
       display: block;
       color: var(--muted);
       font-size: 0.92rem;
-      line-height: 1.45;
-    }
-
-    .trust-line {
-      margin-top: 18px;
-      color: var(--muted-2);
-      font-size: 0.95rem;
-      max-width: 920px;
-    }
-
-    .role-fit-line {
-      margin-top: 8px;
-      color: var(--accent);
-      font-size: 0.96rem;
-      max-width: 920px;
+      line-height: 1.5;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
     .button {
@@ -222,7 +229,10 @@
       text-decoration: none;
       color: var(--text);
       background: var(--panel-2);
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      font-size: 0.94rem;
+      transition:
+        border-color 0.15s ease,
+        transform 0.15s ease;
     }
 
     .button:hover {
@@ -237,34 +247,31 @@
     }
 
     section {
-      margin-top: 56px;
-    }
-
-    h2 {
-      font-size: 1.65rem;
-      margin: 0 0 16px;
-    }
-
-    h3 {
-      margin-top: 0;
-      margin-bottom: 8px;
+      margin-top: 58px;
     }
 
     .section-lead {
       color: var(--muted);
       max-width: 900px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       font-size: 1.04rem;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 20px;
     }
 
     .grid.featured {
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    }
+
+    .experience-grid {
+      display: grid;
+      gap: 18px;
     }
 
     .card {
@@ -276,7 +283,6 @@
 
     .card p {
       color: var(--muted);
-      margin-bottom: 16px;
     }
 
     .card p:last-child {
@@ -290,7 +296,49 @@
     }
 
     .card li {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+    }
+
+    .accent-card {
+      border-color: rgba(155, 209, 143, 0.32);
+      background:
+        linear-gradient(135deg,
+          rgba(155, 209, 143, 0.055),
+          rgba(23, 26, 32, 0.94)),
+        var(--panel);
+    }
+
+    .experience-card {
+      display: grid;
+      grid-template-columns:
+        minmax(210px, 0.72fr) minmax(0, 1.28fr);
+      gap: 28px;
+    }
+
+    .experience-heading h3 {
+      font-size: 1.2rem;
+    }
+
+    .experience-company {
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .experience-description p {
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      color: var(--accent);
+      font-size: 0.88rem;
+      margin-bottom: 9px;
+    }
+
+    .project-meta {
+      color: var(--muted-2);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
     }
 
     .project-card {
@@ -308,11 +356,9 @@
     }
 
     .project-image-wrap {
-      height: 184px;
+      height: 190px;
       border-bottom: 1px solid var(--border);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.06), rgba(16, 19, 24, 0.96)),
-        var(--code);
+      background: var(--code);
       overflow: hidden;
     }
 
@@ -330,10 +376,12 @@
     }
 
     .project-flow-preview {
-      height: 184px;
+      height: 190px;
       border-bottom: 1px solid var(--border);
       background:
-        radial-gradient(circle at top left, rgba(155, 209, 143, 0.12), transparent 18rem),
+        radial-gradient(circle at top left,
+          rgba(155, 209, 143, 0.12),
+          transparent 18rem),
         var(--code);
       padding: 16px;
       display: grid;
@@ -354,8 +402,8 @@
       border-radius: 12px;
       padding: 9px 10px;
       color: var(--text);
-      font-size: 0.86rem;
-      line-height: 1.25;
+      font-size: 0.85rem;
+      line-height: 1.3;
       min-height: 42px;
       display: flex;
       align-items: center;
@@ -366,18 +414,6 @@
       font-weight: 800;
     }
 
-    .tagline {
-      color: var(--accent);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
-    .project-meta {
-      color: var(--muted-2);
-      font-size: 0.9rem;
-      margin: -2px 0 14px;
-    }
-
     .project-value {
       color: var(--muted);
       margin-bottom: 14px;
@@ -385,12 +421,12 @@
 
     .project-impact {
       border: 1px solid rgba(155, 209, 143, 0.26);
-      background: rgba(155, 209, 143, 0.07);
+      background: rgba(155, 209, 143, 0.055);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       color: var(--text);
-      margin: 16px 0;
-      font-size: 0.95rem;
+      margin: 12px 0 18px;
+      font-size: 0.94rem;
     }
 
     .project-impact strong {
@@ -399,41 +435,14 @@
 
     .project-card .actions {
       margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .snapshot-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 16px;
-      margin-top: 18px;
-    }
-
-    .snapshot-card {
-      border: 1px solid var(--border);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.045), rgba(16, 19, 24, 0.96)),
-        var(--panel);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .snapshot-card h3 {
-      font-size: 1rem;
-      margin-bottom: 8px;
-    }
-
-    .snapshot-card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 0;
+      padding-top: 6px;
     }
 
     .tags {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .tag {
@@ -441,7 +450,7 @@
       border-radius: 999px;
       padding: 4px 9px;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       background: var(--code);
     }
 
@@ -451,22 +460,72 @@
       background: rgba(155, 209, 143, 0.08);
     }
 
-    .current-work {
-      border: 1px solid rgba(155, 209, 143, 0.34);
-      background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.07), rgba(23, 26, 32, 0.92)),
-        var(--panel);
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+      gap: 16px;
     }
 
-    .teaching-card {
-      border-color: rgba(155, 209, 143, 0.34);
+    .snapshot-card {
+      border: 1px solid var(--border);
       background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.055), rgba(23, 26, 32, 0.92)),
+        linear-gradient(135deg,
+          rgba(155, 209, 143, 0.045),
+          rgba(16, 19, 24, 0.96)),
         var(--panel);
+      border-radius: 16px;
+      padding: 18px;
     }
 
-    .focus-card {
-      min-height: 250px;
+    .snapshot-card h3 {
+      font-size: 1.03rem;
+      margin-bottom: 8px;
+    }
+
+    .snapshot-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 0;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .process-step {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .process-number {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(155, 209, 143, 0.35);
+      background: rgba(155, 209, 143, 0.08);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .process-step h3 {
+      font-size: 1.02rem;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 0;
     }
 
     .note {
@@ -480,16 +539,17 @@
     .contact-card {
       border: 1px solid rgba(155, 209, 143, 0.34);
       background:
-        linear-gradient(135deg, rgba(155, 209, 143, 0.075), rgba(23, 26, 32, 0.94)),
+        linear-gradient(135deg,
+          rgba(155, 209, 143, 0.075),
+          rgba(23, 26, 32, 0.94)),
         var(--panel);
       border-radius: 18px;
-      padding: 22px;
+      padding: 24px;
     }
 
     .contact-card p {
       color: var(--muted);
       max-width: 850px;
-      margin-bottom: 0;
     }
 
     footer {
@@ -497,564 +557,1387 @@
       padding-top: 28px;
       border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     footer p:last-child {
       margin-bottom: 0;
+    }
+
+    @media (max-width: 950px) {
+      .hero-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .grid.featured {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+
+      .process-grid {
+        grid-template-columns:
+          repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .experience-card {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .grid.featured {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 24px 16px 48px;
+      }
+
+      .topbar {
+        margin-bottom: 32px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .project-card {
+        padding: 0;
+      }
+
+      .project-card-body {
+        padding: 18px;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button {
+        transition: none;
+      }
+
+      .button:hover {
+        transform: none;
+      }
     }
   </style>
 </head>
 
 <body>
 <main>
+
   <div class="topbar">
-    <div class="brand">Joshua Skelton Portfolio</div>
+
+    <div class="brand">
+      Joshua Skelton · Portfolio
+    </div>
 
     <nav class="nav" aria-label="Primary navigation">
+
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#current">Current work</a>
+      <a href="#approach">Approach</a>
+      <a href="#focus">Technical skills</a>
       <a href="#education">Education</a>
-      <a href="#focus">Technical focus</a>
       <a href="#contact">Contact</a>
-      <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+
+      <a href="cv/cv.pdf"
+         target="_blank"
+         rel="noopener noreferrer">CV</a>
+
       <a href="https://github.com/Joshsnz">GitHub</a>
-      <a href="https://www.linkedin.com/in/josh-skelton-280696281/">LinkedIn</a>
+
+      <a href="https://www.linkedin.com/in/josh-skelton-280696281/">
+        LinkedIn
+      </a>
+
     </nav>
+
   </div>
 
   <header class="hero">
+
     <div class="hero-shell">
+
       <div>
-        <div class="eyebrow">AI / Software Engineering Portfolio</div>
+
+        <div class="eyebrow">
+          Applied AI &amp; Software Engineering
+        </div>
+
         <h1>Joshua Skelton</h1>
 
+        <div class="location">
+          Auckland, New Zealand
+        </div>
+
         <p class="hero-focus">
-          Technical AI Lead &amp; Applied AI Systems Builder.
+          Applied AI Developer &amp; Software Engineer
         </p>
 
         <p>
-          I build practical AI and software systems that work in real-world environments:
-          project-aware assistants, workflow automation, cloud applications, and computer
-          vision pipelines.
+          I design and build practical AI systems, intelligent
+          business workflows, context-aware assistants,
+          full-stack applications and computer vision solutions.
         </p>
 
         <p>
-          My work focuses on turning complex or messy problems into structured, reliable
-          solutions — connecting models to files, tools, state, retrieval, validation, and
-          product workflows so AI systems are easier to trust, test, adapt, and operate.
+          My experience spans stakeholder discovery, requirements
+          analysis, solution architecture, prototyping,
+          implementation, deployment and systematic evaluation.
         </p>
 
-        <div class="current-role-banner">
-          <div class="tagline">Current role</div>
-          <h2>Technical AI Lead / Software Engineer — Selfcaremen Telehealth Patient Portal</h2>
-          <p>
-            Leading implementation of a secure patient portal across patient access, lab results,
-            appointments, prescriptions, AWS-oriented architecture, and integration requirements
-            around systems such as Elixir and Acuity.
-          </p>
+        <p>
+          I am particularly interested in translating emerging
+          AI capabilities into useful, reliable software that
+          addresses real user and business needs.
+        </p>
 
-          <div class="actions">
-            <a class="button primary" href="#current">Read current work summary</a>
-            <a class="button" href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">View CV</a>
-          </div>
+        <div class="availability">
+
+          <span class="availability-dot"
+                aria-hidden="true"></span>
+
+          Open to permanent, fixed-term and contract opportunities
+
         </div>
 
         <div class="actions">
-          <a class="button primary" href="#projects">See My Projects</a>
-          <a class="button" href="#current">Current Professional Work</a>
-          <a class="button" href="https://joshsnz.github.io/coeus.ai/">Explore Coeus AI</a>
-          <a class="button" href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">View CV / Resume</a>
+
+          <a class="button primary" href="#experience">
+            Professional experience
+          </a>
+
+          <a class="button" href="#projects">
+            Explore projects
+          </a>
+
+          <a class="button"
+             href="cv/cv.pdf"
+             target="_blank"
+             rel="noopener noreferrer">
+            View CV
+          </a>
+
+          <a class="button"
+             href="mailto:jlukeskelton@gmail.com">
+            Get in touch
+          </a>
+
         </div>
 
-        <p class="trust-line">
-          Current Technical AI Lead in telehealth · Data Science &amp; AI tutor since 2023 · Auckland University of Technology Data Science &amp; AI, 2023 · Shipped AI workflows · Native tooling · Industrial ML
-        </p>
-
-        <p class="role-fit-line">
-          Best fit: Applied AI Engineer · AI Software Engineer · Forward-Deployed AI Engineer · LLM Applications Engineer · Computer Vision / Full-Stack AI
-        </p>
       </div>
 
-      <aside class="hero-proof" aria-label="Portfolio proof points">
-        <h2>What this portfolio demonstrates</h2>
+      <aside class="hero-proof"
+             aria-label="Portfolio highlights">
+
+        <h2>Experience and capabilities</h2>
 
         <div class="proof-list">
+
           <div class="proof-item">
-            <strong>Current product implementation</strong>
-            <span>Secure telehealth portal work across patient access, labs, appointments, prescriptions, and healthcare workflow integrations.</span>
+
+            <strong>Business and stakeholder discovery</strong>
+
+            <span>
+              Requirements analysis, patient journeys,
+              workflow exploration and solution prototyping.
+            </span>
+
           </div>
 
           <div class="proof-item">
-            <strong>AI systems, not just prompts</strong>
-            <span>Runtime design, state, retrieval, tools, validation, deployment, and evaluation.</span>
+
+            <strong>Applied AI engineering</strong>
+
+            <span>
+              Context-aware assistants, intelligent workflows,
+              model integration and automated evaluation.
+            </span>
+
           </div>
 
           <div class="proof-item">
-            <strong>Real operational workflows</strong>
-            <span>Deployed AI lead intake, industrial inspection automation, and healthcare portal delivery.</span>
+
+            <strong>Commercial software development</strong>
+
+            <span>
+              Deployed AI consultation workflows, industrial
+              computer vision and healthcare product discovery.
+            </span>
+
           </div>
 
           <div class="proof-item">
-            <strong>Technical depth + communication</strong>
-            <span>Native C++, LLM tooling, computer vision, AWS-oriented delivery, tutoring, and mentoring.</span>
+
+            <strong>Technical depth and communication</strong>
+
+            <span>
+              Native C++, Python, full-stack development,
+              machine learning, tutoring and collaboration.
+            </span>
+
           </div>
+
         </div>
+
       </aside>
+
     </div>
+
   </header>
 
-  <section id="projects">
-    <h2>Headline Projects</h2>
+  <section id="experience">
+
+    <h2>Professional Experience</h2>
+
     <p class="section-lead">
-      Three representative projects: transparent AI tooling, industrial computer vision,
-      and a deployed AI workflow. Each page starts with the user problem and outcome,
-      then provides deeper technical detail for reviewers who want it.
+      Experience across commercial AI development, stakeholder
+      engagement, software prototyping and technical education.
+    </p>
+
+    <div class="experience-grid">
+
+      <article class="card experience-card accent-card">
+
+        <div class="experience-heading">
+
+          <div class="tagline">
+            Contract · Healthcare technology
+          </div>
+
+          <h3>
+            Software Engineer / Technical AI Lead
+          </h3>
+
+          <div class="experience-company">
+            Selfcaremen Telehealth
+          </div>
+
+          <div class="project-meta">
+            2026 · Remote / Auckland, NZ
+          </div>
+
+          <div class="tags">
+
+            <span class="tag strong">
+              Stakeholder discovery
+            </span>
+
+            <span class="tag">Solution design</span>
+            <span class="tag">Prototyping</span>
+            <span class="tag">Healthcare</span>
+
+          </div>
+
+        </div>
+
+        <div class="experience-description">
+
+          <p>
+            Engaged in stakeholder discovery, requirements
+            analysis and technical prototyping for a telehealth
+            patient portal initiative.
+          </p>
+
+          <p>
+            The engagement focused on understanding patient
+            journeys and operational requirements, exploring
+            technical feasibility, and translating stakeholder
+            needs into a proposed digital patient experience.
+          </p>
+
+          <ul>
+
+            <li>
+              Stakeholder discussions and requirements discovery.
+            </li>
+
+            <li>
+              Exploration of patient journeys and healthcare
+              operational workflows.
+            </li>
+
+            <li>
+              Translation of business requirements into
+              technical specifications and prototype features.
+            </li>
+
+            <li>
+              Patient dashboard, laboratory-result,
+              appointment and prescription-related workflows.
+            </li>
+
+            <li>
+              Authentication, secure access considerations
+              and AWS-aligned application architecture.
+            </li>
+
+            <li>
+              Exploration of integration requirements and
+              pathways from prototype to live services.
+            </li>
+
+          </ul>
+
+          <div class="tags">
+
+            <span class="tag">Nuxt</span>
+            <span class="tag">Vue</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">AWS</span>
+            <span class="tag">Cognito</span>
+            <span class="tag">API integration</span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="card experience-card">
+
+        <div class="experience-heading">
+
+          <div class="tagline">
+            Commercial AI development
+          </div>
+
+          <h3>
+            Applied AI / Software Development
+          </h3>
+
+          <div class="experience-company">
+            New Zealand AI Consultancy
+          </div>
+
+          <div class="project-meta">
+            September – December 2024
+          </div>
+
+          <div class="tags">
+
+            <span class="tag strong">Deployed solution</span>
+            <span class="tag">AI automation</span>
+            <span class="tag">Full-stack</span>
+
+          </div>
+
+        </div>
+
+        <div class="experience-description">
+
+          <p>
+            Designed and developed a deployed AI-powered
+            consultation and customer intake workflow,
+            translating business requirements into an
+            interactive customer-facing application.
+          </p>
+
+          <ul>
+
+            <li>
+              Conversational workflow and customer
+              journey design.
+            </li>
+
+            <li>
+              LLM-based intent classification and
+              structured conversation management.
+            </li>
+
+            <li>
+              Customer information collection,
+              validation and email verification.
+            </li>
+
+            <li>
+              Automated lead handover and integration
+              with business processes.
+            </li>
+
+            <li>
+              Full-stack application development
+              and cloud deployment.
+            </li>
+
+          </ul>
+
+          <div class="actions">
+
+            <a class="button"
+               href="projects/digital-consultant.html">
+              View project case study
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+      <article class="card experience-card">
+
+        <div class="experience-heading">
+
+          <div class="tagline">
+            Technical education
+          </div>
+
+          <h3>
+            Data Science &amp; AI Tutor
+          </h3>
+
+          <div class="experience-company">
+            Institute of Data
+          </div>
+
+          <div class="project-meta">
+            From November 2023 · Auckland, NZ
+          </div>
+
+          <div class="tags">
+
+            <span class="tag strong">
+              Technical communication
+            </span>
+
+            <span class="tag">Teaching</span>
+            <span class="tag">Collaboration</span>
+
+          </div>
+
+        </div>
+
+        <div class="experience-description">
+
+          <p>
+            Provided technical guidance and learning support
+            across data science, machine learning, Python,
+            analytics and practical project development.
+          </p>
+
+          <ul>
+
+            <li>
+              Helped students debug Python, data-processing
+              and machine-learning code.
+            </li>
+
+            <li>
+              Supported interpretation of model outputs,
+              evaluation metrics and project results.
+            </li>
+
+            <li>
+              Provided feedback on implementation,
+              project structure and technical communication.
+            </li>
+
+            <li>
+              Adapted technical explanations to individual
+              learning requirements.
+            </li>
+
+            <li>
+              Collaborated with the lead trainer to
+              support student progress.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+  <section id="projects">
+
+    <h2>Featured Projects</h2>
+
+    <p class="section-lead">
+      Selected independent and commercial projects demonstrating
+      applied AI engineering, software development, workflow
+      automation and machine learning.
     </p>
 
     <div class="grid featured">
+
+      <!-- COEUS AI -->
+
       <article class="card project-card">
+
         <div class="project-image-wrap diagram">
+
           <img
             src="https://joshsnz.github.io/coeus.ai/screenshots/cle_diagram.svg"
-            alt="Coeus AI compiled-turn architecture diagram"
+            alt="Coeus AI conceptual capability overview"
+            loading="lazy"
             onerror="this.closest('.project-image-wrap').style.display='none'">
+
         </div>
 
         <div class="project-card-body">
-          <div class="tagline">Transparent AI tooling</div>
+
+          <div class="tagline">
+            Independent AI research &amp; development
+          </div>
+
           <h3>Coeus AI</h3>
-          <div class="project-meta">Nov 2024 – May 2026 demo release</div>
+
+          <div class="project-meta">
+            Nov 2024 – May 2026 public demo milestone
+          </div>
 
           <p class="project-value">
-            Transparent desktop AI workspace for using LLMs with local project context,
-            configurable models, source-grounded answers, and traceable tool workflows.
+            Native, model-agnostic AI desktop workspace
+            for context-aware assistance, project understanding
+            and intelligent workflows.
+          </p>
+
+          <p class="project-value">
+            Incorporates the proprietary Context Lattice
+            Engine (CLE), developed to support relevant
+            and consistent AI interactions.
           </p>
 
           <div class="project-impact">
-            <strong>Impact:</strong>
-            shipped a working Windows demo and repeatable source-grounding evaluations,
-            demonstrating repository-aware answers that can be traced back to project files.
+
+            <strong>Outcome:</strong>
+
+            Working Windows demonstration and internally
+            conducted repository-grounding evaluations,
+            reporting 13/13 Core and 14/14 Plus QA turns.
+
           </div>
 
           <div class="actions">
-            <a class="button primary" href="https://joshsnz.github.io/coeus.ai/">Open project</a>
-            <a class="button" href="https://github.com/Joshsnz/coeus.ai">GitHub repo</a>
+
+            <a class="button primary"
+               href="https://joshsnz.github.io/coeus.ai/">
+              Explore Coeus
+            </a>
+
+            <a class="button"
+               href="https://github.com/Joshsnz/coeus.ai">
+              GitHub
+            </a>
+
           </div>
 
           <div class="tags">
-            <span class="tag strong">Project-aware AI</span>
+
+            <span class="tag strong">Proprietary AI</span>
             <span class="tag">C++20</span>
             <span class="tag">Skia</span>
             <span class="tag">SDL2</span>
-            <span class="tag">Retrieval</span>
+            <span class="tag">LLM APIs</span>
             <span class="tag">Evaluation</span>
+
           </div>
+
         </div>
+
       </article>
 
+      <!-- LOG AND BARK COMPUTER VISION -->
+
       <article class="card project-card">
+
         <div class="project-image-wrap">
+
           <img
             src="images/log29_stitched_final.jpg"
-            alt="Annotated log image with bark outlines and red log boundary"
+            alt="Annotated log surface with bark segmentation and log boundary"
+            loading="lazy"
             onerror="this.closest('.project-image-wrap').style.display='none'">
+
         </div>
 
         <div class="project-card-body">
-          <div class="tagline">Industrial computer vision</div>
-          <h3>Log &amp; Bark Computer Vision Pipeline</h3>
-          <div class="project-meta">Dec 2023 – Dec 2024</div>
+
+          <div class="tagline">
+            Industrial computer vision
+          </div>
+
+          <h3>
+            Log &amp; Bark Computer Vision Pipeline
+          </h3>
+
+          <div class="project-meta">
+            Dec 2023 – Dec 2024
+          </div>
 
           <p class="project-value">
-            Industrial CV pipeline for bark-percentage review: detect log intervals,
-            reconstruct full log surfaces, segment bark, and produce annotated inspection outputs.
+            Industrial computer vision pipeline for
+            bark-percentage analysis, combining video
+            processing, log detection, surface reconstruction
+            and segmentation.
           </p>
 
           <div class="project-impact">
-            <strong>Impact:</strong>
-            designed around a 70–80% manual inspection-effort automation target; selected
-            log-boundary checkpoint achieved 97.5% mAP50.
+
+            <strong>Outcome:</strong>
+
+            Designed around a 70–80% manual inspection-effort
+            automation target. A selected log-boundary model
+            checkpoint achieved 97.5% mAP50.
+
           </div>
 
           <div class="actions">
-            <a class="button primary" href="projects/log-bark-cv.html">Open project</a>
+
+            <a class="button primary"
+               href="projects/log-bark-cv.html">
+              View project
+            </a>
+
           </div>
 
           <div class="tags">
-            <span class="tag strong">Inspection automation</span>
+
+            <span class="tag strong">
+              Industrial inspection
+            </span>
+
             <span class="tag">YOLO</span>
             <span class="tag">PyTorch</span>
             <span class="tag">OpenCV</span>
-            <span class="tag">Jetson</span>
-            <span class="tag">ML</span>
+            <span class="tag">Machine learning</span>
+            <span class="tag">Edge AI</span>
+
           </div>
+
         </div>
+
       </article>
 
+      <!-- DIGITAL CONSULTANT -->
+
       <article class="card project-card">
-        <div class="project-flow-preview" aria-label="Digital consultant workflow preview">
+
+        <div class="project-flow-preview"
+             aria-label="Digital consultant customer journey">
+
           <div class="flow-preview-row">
-            <div class="flow-preview-box">Visitor message</div>
-            <div class="flow-preview-arrow">→</div>
-            <div class="flow-preview-box">Intent routing</div>
+
+            <div class="flow-preview-box">
+              Customer enquiry
+            </div>
+
+            <div class="flow-preview-arrow"
+                 aria-hidden="true">→</div>
+
+            <div class="flow-preview-box">
+              AI consultation
+            </div>
+
           </div>
 
           <div class="flow-preview-row">
-            <div class="flow-preview-box">Guided intake</div>
-            <div class="flow-preview-arrow">→</div>
-            <div class="flow-preview-box">Email verification</div>
+
+            <div class="flow-preview-box">
+              Guided intake
+            </div>
+
+            <div class="flow-preview-arrow"
+                 aria-hidden="true">→</div>
+
+            <div class="flow-preview-box">
+              Email verification
+            </div>
+
           </div>
 
           <div class="flow-preview-row">
-            <div class="flow-preview-box">Lead summary</div>
-            <div class="flow-preview-arrow">→</div>
-            <div class="flow-preview-box">Business handoff</div>
+
+            <div class="flow-preview-box">
+              Consultation details
+            </div>
+
+            <div class="flow-preview-arrow"
+                 aria-hidden="true">→</div>
+
+            <div class="flow-preview-box">
+              Business handover
+            </div>
+
           </div>
+
         </div>
 
         <div class="project-card-body">
-          <div class="tagline">Deployed AI workflow</div>
+
+          <div class="tagline">
+            Commercial AI workflow
+          </div>
+
           <h3>Agentic Digital Consultant</h3>
-          <div class="project-meta">September – December 2024</div>
+
+          <div class="project-meta">
+            September – December 2024
+          </div>
 
           <p class="project-value">
-            Guided AI lead-intake system that turns a passive contact form into an
-            email-verified consultation workflow with structured business handoff.
+            Deployed AI consultation and customer intake
+            application that guides users through an
+            interactive enquiry process with structured
+            information collection and email verification.
           </p>
 
           <div class="project-impact">
-            <strong>Impact:</strong>
-            converted static inquiry capture into a deployed 10-stage consultation flow
-            with email-verified lead handoff.
+
+            <strong>Outcome:</strong>
+
+            Replaced passive enquiry capture with a
+            deployed 10-stage consultation workflow
+            and email-verified lead handover.
+
           </div>
 
           <div class="actions">
-            <a class="button primary" href="projects/digital-consultant.html">Open project</a>
+
+            <a class="button primary"
+               href="projects/digital-consultant.html">
+              View project
+            </a>
+
           </div>
 
           <div class="tags">
+
             <span class="tag strong">Deployed workflow</span>
-            <span class="tag">LangChain</span>
+            <span class="tag">Python</span>
             <span class="tag">FastAPI</span>
-            <span class="tag">Vue</span>
+            <span class="tag">LangChain</span>
             <span class="tag">OpenAI</span>
-            <span class="tag">Automation</span>
+            <span class="tag">Vue</span>
+
           </div>
+
         </div>
+
       </article>
+
+      <!--
+        ADDITIONAL PROJECTS
+
+        Add new project-card articles here.
+        The responsive grid automatically accommodates
+        additional cards without changing the layout.
+      -->
+
     </div>
+
   </section>
 
   <section id="snapshot">
-    <h2>What this portfolio shows</h2>
+
+    <h2>What This Portfolio Demonstrates</h2>
+
     <p class="section-lead">
-      The projects are different, but the pattern is consistent: take an unclear or manual
-      workflow, structure it, connect it to AI or automation, and make the result easier to
-      inspect, evaluate, or operate.
+      Across different domains, the common focus is understanding
+      the problem, designing a practical solution, integrating
+      appropriate technology and evaluating the resulting behaviour.
     </p>
 
     <div class="snapshot-grid">
+
       <article class="snapshot-card">
-        <h3>Project-aware AI tooling</h3>
+
+        <h3>Applied AI development</h3>
+
         <p>
-          Coeus AI explores how LLM work can become more transparent and verifiable by
-          grounding answers in local files, source evidence, tools, and telemetry.
+          Integrating language models into dedicated applications
+          and intelligent workflows rather than treating AI as
+          an isolated chat interface.
         </p>
+
       </article>
 
       <article class="snapshot-card">
-        <h3>Workflow automation</h3>
+
+        <h3>Business problem-solving</h3>
+
         <p>
-          The digital consultant and current telehealth work focus on turning real business
-          processes into structured, stateful software flows.
+          Understanding stakeholder needs, operational
+          requirements and user journeys before translating
+          them into software solutions.
         </p>
+
       </article>
 
       <article class="snapshot-card">
-        <h3>Computer vision</h3>
+
+        <h3>Technical engineering</h3>
+
         <p>
-          The log and bark pipeline shows practical ML engineering: video detection,
-          stitching, segmentation, inference geometry, and final inspection outputs.
+          Native desktop applications, full-stack systems,
+          machine learning, cloud integration and practical
+          software development.
         </p>
+
       </article>
 
       <article class="snapshot-card">
-        <h3>Teaching and collaboration</h3>
+
+        <h3>Evaluation and communication</h3>
+
         <p>
-          Since 2023 I have tutored data science and AI students, supporting debugging,
-          project delivery, machine-learning concepts, and technical communication.
+          Testing application behaviour, investigating
+          failure modes, documenting decisions and
+          communicating technical concepts.
         </p>
+
       </article>
+
     </div>
+
   </section>
 
-  <section id="current">
-    <h2>Current Professional Work</h2>
+  <section id="approach">
+
+    <h2>How I Approach AI Solutions</h2>
+
     <p class="section-lead">
-      Current professional work includes both my Selfcaremen telehealth patient-portal role
-      and my ongoing data science and AI tutoring work. The telehealth work is described
-      at a professional-summary level because it involves private healthcare systems and does
-      not expose patient data, source code, internal screenshots, credentials, or production
-      architecture details.
+      I approach AI development as a product and
+      systems-engineering problem, beginning with the
+      user need rather than the model.
     </p>
 
-    <div class="grid">
-      <article class="card current-work">
-        <div class="tagline">Current role</div>
-        <h3>Technical AI Lead / Software Engineer — Selfcaremen Telehealth Patient Portal</h3>
-        <div class="project-meta">Current · Professional telehealth implementation</div>
+    <div class="process-grid">
+
+      <article class="process-step">
+
+        <div class="process-number">1</div>
+
+        <h3>Discover</h3>
 
         <p>
-          Leading technical implementation for a professional telehealth patient-portal and
-          workflow-automation initiative. The work includes AWS onboarding, portal architecture,
-          frontend/backend implementation, secure authentication and access design, patient
-          dashboard flows, lab-result workflows, appointment workflows, prescription-related
-          portal flows, and healthcare operations automation.
+          Understand the stakeholders, business problem,
+          user journeys, existing processes and
+          operational constraints.
         </p>
 
-        <p>
-          Current implementation work includes secure patient access, appointment and lab-result
-          portal functionality, and integration work around systems such as Elixir and Acuity,
-          while maintaining a clear privacy and security boundary for healthcare data.
-        </p>
-
-        <p>
-          I can discuss the architecture, workflow modelling, integrations, and technical
-          decisions in interviews without exposing patient data, internal systems, source code,
-          credentials, or confidential implementation details.
-        </p>
-
-        <div class="tags">
-          <span class="tag strong">Current professional work</span>
-          <span class="tag">Technical AI lead</span>
-          <span class="tag">Telehealth</span>
-          <span class="tag">AWS</span>
-          <span class="tag">Nuxt</span>
-          <span class="tag">Vue</span>
-          <span class="tag">Cognito</span>
-          <span class="tag">Patient portal</span>
-          <span class="tag">Appointments</span>
-          <span class="tag">Lab results</span>
-          <span class="tag">Prescriptions</span>
-          <span class="tag">Elixir integration</span>
-          <span class="tag">Acuity integration</span>
-          <span class="tag">Secure access</span>
-          <span class="tag">Healthcare workflows</span>
-        </div>
       </article>
 
-      <article class="card teaching-card">
-        <div class="tagline">Current role / teaching</div>
-        <h3>Data Science &amp; AI Tutor — Institute of Data</h3>
-        <div class="project-meta">Nov 2023 – Present · Auckland, NZ</div>
+      <article class="process-step">
+
+        <div class="process-number">2</div>
+
+        <h3>Design</h3>
 
         <p>
-          Support students and the lead trainer across machine learning, analytics, Python,
-          and project-delivery topics. The role involves helping students move from unclear
-          errors or model results toward working, explainable technical outcomes.
+          Define requirements, assess feasibility,
+          explore technical options and establish
+          appropriate solution boundaries.
         </p>
 
-        <ul>
-          <li>Help students debug Python, data-processing, analytics, and machine-learning code.</li>
-          <li>Support interpretation of model outputs, metrics, notebooks, and project results.</li>
-          <li>Provide practical feedback on project structure, technical communication, and implementation quality.</li>
-          <li>Reinforce core software, data, and machine-learning concepts during hands-on project work.</li>
-          <li>Collaborate with the lead trainer to support student progress and unblock technical issues.</li>
-        </ul>
-
-        <div class="tags">
-          <span class="tag strong">Current professional work</span>
-          <span class="tag">Teaching since 2023</span>
-          <span class="tag">Data science</span>
-          <span class="tag">AI tutoring</span>
-          <span class="tag">Python</span>
-          <span class="tag">Machine learning</span>
-          <span class="tag">Debugging</span>
-          <span class="tag">Project feedback</span>
-          <span class="tag">Collaboration</span>
-        </div>
       </article>
+
+      <article class="process-step">
+
+        <div class="process-number">3</div>
+
+        <h3>Build</h3>
+
+        <p>
+          Prototype and implement practical software,
+          integrating AI capabilities where they
+          provide meaningful value.
+        </p>
+
+      </article>
+
+      <article class="process-step">
+
+        <div class="process-number">4</div>
+
+        <h3>Evaluate</h3>
+
+        <p>
+          Test expected behaviour, investigate failures,
+          gather feedback and refine the solution
+          against its intended requirements.
+        </p>
+
+      </article>
+
     </div>
-  </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <p class="section-lead">
-      My formal AI and data foundation supports the practical project work shown above:
-      analytics, Python, machine learning, model evaluation, and applied AI delivery.
-    </p>
-
-    <article class="card teaching-card">
-      <div class="tagline">Education</div>
-      <h3>Data Science &amp; AI — Auckland University of Technology</h3>
-      <div class="project-meta">Completed 2023 · Auckland, NZ</div>
-
-      <p>
-        Completed Data Science and AI training through Auckland University of Technology,
-        building the foundation for practical work across analytics, machine learning,
-        Python, model evaluation, and applied AI systems.
-      </p>
-
-      <ul>
-        <li>Applied Python, data analysis, and machine-learning workflows.</li>
-        <li>Model training, evaluation, interpretation, and project delivery.</li>
-        <li>Practical grounding for later work in AI tooling, automation, and computer vision.</li>
-      </ul>
-
-      <div class="tags">
-        <span class="tag strong">Auckland University of Technology</span>
-        <span class="tag">Data Science</span>
-        <span class="tag">AI</span>
-        <span class="tag">Machine learning</span>
-        <span class="tag">Python</span>
-        <span class="tag">Analytics</span>
-      </div>
-    </article>
   </section>
 
   <section id="focus">
-    <h2>Technical Focus</h2>
+
+    <h2>Technical Skills &amp; Focus</h2>
+
     <p class="section-lead">
-      The project pages are written for both non-technical and technical readers. At a high
-      level, the work is about making AI useful inside real products. At a technical level,
-      the focus is runtime design, state, retrieval, evaluation, workflow integration, and
-      production-aware engineering.
+      A combination of applied AI development, conventional
+      software engineering, machine learning and practical
+      product development.
     </p>
 
     <div class="grid">
-      <article class="card focus-card">
-        <div class="tagline">LLM systems / agentic workflows</div>
-        <h3>Agentic AI Systems</h3>
+
+      <article class="card">
+
+        <div class="tagline">
+          Applied AI
+        </div>
+
+        <h3>LLM &amp; Agentic Systems</h3>
+
         <p>
-          Designing assistants that can route intent, preserve context, call tools,
-          coordinate workflows, and operate inside application state rather than
-          behaving as isolated chat boxes.
+          Building AI-powered applications that support
+          useful interactions and structured workflows.
         </p>
+
         <ul>
-          <li>LLM orchestration and prompt/runtime design.</li>
-          <li>Tool-calling and workflow routing.</li>
-          <li>Stateful assistant behaviour and multi-turn continuity.</li>
-          <li>Structured outputs, validation, and guardrails.</li>
+
+          <li>Language model integration and orchestration.</li>
+
+          <li>Structured outputs and information extraction.</li>
+
+          <li>Tool-assisted and agentic workflows.</li>
+
+          <li>Conversation and application-state management.</li>
+
+          <li>Validation and application-level guardrails.</li>
+
         </ul>
+
+        <div class="tags">
+
+          <span class="tag">OpenAI</span>
+          <span class="tag">LangChain</span>
+          <span class="tag">LLM APIs</span>
+
+        </div>
+
       </article>
 
-      <article class="card focus-card">
-        <div class="tagline">Retrieval / grounding / evals</div>
-        <h3>Project-Aware AI Tooling</h3>
+      <article class="card">
+
+        <div class="tagline">
+          Context and reliability
+        </div>
+
+        <h3>Context-Aware AI &amp; Evaluation</h3>
+
         <p>
-          Building systems that ground model behaviour in files, project state,
-          retrieved context, and testable evidence instead of generic assumptions.
+          Developing AI applications that can work with
+          relevant information and be evaluated against
+          defined behavioural expectations.
         </p>
+
         <ul>
-          <li>Codebase retrieval and source-grounded QA.</li>
-          <li>Context assembly and evidence-aware answers.</li>
-          <li>Negative grounding and hallucination reduction.</li>
-          <li>Automated benchmark reports and scenario-based evals.</li>
+
+          <li>Context engineering.</li>
+
+          <li>Retrieval and source-grounded assistance.</li>
+
+          <li>Multi-turn conversation continuity.</li>
+
+          <li>Automated behavioural evaluation.</li>
+
+          <li>Regression and adversarial testing.</li>
+
         </ul>
+
+        <div class="tags">
+
+          <span class="tag">Retrieval</span>
+          <span class="tag">RAG</span>
+          <span class="tag">Evaluation</span>
+
+        </div>
+
       </article>
 
-      <article class="card focus-card">
-        <div class="tagline">Automation / product integration</div>
+      <article class="card">
+
+        <div class="tagline">
+          Business solutions
+        </div>
+
         <h3>Workflow Automation</h3>
+
         <p>
-          Turning business processes into structured software flows with clear state,
-          integrations, user journeys, and automation boundaries.
+          Translating operational requirements into
+          structured applications and intelligent
+          business processes.
         </p>
+
         <ul>
-          <li>FastAPI, Vue/Nuxt, and AWS-backed applications.</li>
-          <li>Operational dashboards and portal workflows.</li>
-          <li>CRM/booking/payment-style process integration.</li>
-          <li>AI-assisted business workflow design.</li>
+
+          <li>Stakeholder discovery and requirements analysis.</li>
+
+          <li>User journeys and business process modelling.</li>
+
+          <li>Structured intake and information validation.</li>
+
+          <li>API integration and automated handover.</li>
+
+          <li>AI-assisted workflow design.</li>
+
         </ul>
+
+        <div class="tags">
+
+          <span class="tag">Automation</span>
+          <span class="tag">Integration</span>
+          <span class="tag">Solution design</span>
+
+        </div>
+
       </article>
 
-      <article class="card focus-card">
-        <div class="tagline">Native / systems engineering</div>
-        <h3>Desktop and Runtime Engineering</h3>
+      <article class="card">
+
+        <div class="tagline">
+          Software engineering
+        </div>
+
+        <h3>Native Desktop Development</h3>
+
         <p>
-          Building lower-level application surfaces and runtime infrastructure where
-          performance, state, tooling, and UX need to work together.
+          Developing native software applications with
+          custom interfaces and AI-enabled functionality.
         </p>
+
         <ul>
-          <li>C++ desktop GUI work with Skia/SDL2/OpenGL.</li>
-          <li>Runtime orchestration and telemetry surfaces.</li>
-          <li>Release packaging and public/private project boundaries.</li>
-          <li>Debuggable application architecture.</li>
+
+          <li>Modern C++ application development.</li>
+
+          <li>Custom graphical interfaces.</li>
+
+          <li>Application architecture and diagnostics.</li>
+
+          <li>Windows release packaging.</li>
+
+          <li>Technical documentation.</li>
+
         </ul>
+
+        <div class="tags">
+
+          <span class="tag">C++20</span>
+          <span class="tag">Skia</span>
+          <span class="tag">SDL2</span>
+          <span class="tag">OpenGL</span>
+
+        </div>
+
       </article>
 
-      <article class="card focus-card">
-        <div class="tagline">Vision / edge AI</div>
-        <h3>Computer Vision and Edge ML</h3>
+      <article class="card">
+
+        <div class="tagline">
+          Machine learning
+        </div>
+
+        <h3>Computer Vision &amp; Edge AI</h3>
+
         <p>
-          Practical computer vision workflows for detection, segmentation, feature
-          extraction, classification, and hardware-constrained deployment.
+          Applied machine learning and computer vision
+          for industrial analysis and inspection tasks.
         </p>
+
         <ul>
-          <li>YOLO, PyTorch, OpenCV, and traditional ML pipelines.</li>
-          <li>Image/video processing and feature extraction.</li>
-          <li>Jetson-class edge AI deployment planning.</li>
-          <li>Applied industrial inspection use cases.</li>
+
+          <li>Image and video processing.</li>
+
+          <li>Object detection and segmentation.</li>
+
+          <li>Feature extraction and classification.</li>
+
+          <li>Model training and evaluation.</li>
+
+          <li>Hardware-constrained deployment considerations.</li>
+
         </ul>
+
+        <div class="tags">
+
+          <span class="tag">PyTorch</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">YOLO</span>
+          <span class="tag">scikit-learn</span>
+
+        </div>
+
       </article>
 
-      <article class="card focus-card">
-        <div class="tagline">Cloud / full-stack delivery</div>
-        <h3>Cloud Applications</h3>
+      <article class="card">
+
+        <div class="tagline">
+          Full-stack and cloud
+        </div>
+
+        <h3>Application Development</h3>
+
         <p>
-          Building usable frontends and backend workflows around AI, authentication,
-          data access, and operational requirements.
+          Developing frontends, backend services and
+          integrations around practical user and
+          business requirements.
         </p>
+
         <ul>
-          <li>Nuxt/Vue frontend architecture.</li>
-          <li>AWS serverless and Cognito-backed application flows.</li>
-          <li>API design and frontend/backend integration.</li>
-          <li>Healthcare-style portal and workflow concepts.</li>
+
+          <li>Frontend and backend application development.</li>
+
+          <li>REST APIs and service integration.</li>
+
+          <li>Authentication and secure access design.</li>
+
+          <li>Cloud-oriented application architecture.</li>
+
+          <li>Application prototyping and deployment.</li>
+
         </ul>
+
+        <div class="tags">
+
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Nuxt</span>
+          <span class="tag">Vue</span>
+          <span class="tag">AWS</span>
+
+        </div>
+
       </article>
+
     </div>
+
   </section>
 
-  <section>
-    <h2>Portfolio Notes</h2>
+  <section id="education">
+
+    <h2>Education</h2>
+
+    <article class="card accent-card">
+
+      <div class="tagline">
+        Formal technical education
+      </div>
+
+      <h3>
+        Data Science &amp; AI — Auckland University of Technology
+      </h3>
+
+      <div class="project-meta">
+        Completed 2023 · Auckland, New Zealand
+      </div>
+
+      <p>
+        Completed Data Science and AI training through
+        Auckland University of Technology, establishing
+        a foundation in analytics, Python, machine learning,
+        model evaluation and applied AI development.
+      </p>
+
+      <ul>
+
+        <li>
+          Applied Python, data analysis and machine-learning
+          workflows.
+        </li>
+
+        <li>
+          Model training, evaluation and interpretation.
+        </li>
+
+        <li>
+          Practical project development and technical
+          problem-solving.
+        </li>
+
+      </ul>
+
+      <div class="tags">
+
+        <span class="tag strong">AUT</span>
+        <span class="tag">Data Science</span>
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">Machine Learning</span>
+        <span class="tag">Python</span>
+
+      </div>
+
+    </article>
+
+  </section>
+
+  <section id="development">
+
+    <h2>Independent Research &amp; Development</h2>
+
+    <div class="card">
+
+      <p>
+        Alongside my professional experience, I develop
+        independent AI and software projects to explore
+        emerging capabilities, investigate engineering
+        challenges and build practical demonstrations.
+      </p>
+
+      <p>
+        My research interests include context-aware AI,
+        agentic systems, intelligent business workflows,
+        model integration and reliable AI application design.
+      </p>
+
+      <p>
+        I use AI-assisted software development to accelerate
+        implementation and experimentation, while focusing
+        on solution architecture, application behaviour,
+        integration, testing and evaluation.
+      </p>
+
+      <p>
+        Detailed proprietary research, implementation
+        mechanisms and future development plans are
+        maintained privately.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="portfolio-notes">
+
+    <h2>Portfolio &amp; Confidentiality</h2>
 
     <div class="note">
-      Most project source is private, notebook-based, or packaged as public portfolio/demo
-      material. Public pages focus on architecture, demos, notebooks, screenshots,
-      release artifacts, and evaluation evidence. Healthcare and client/company work is described
-      only at a professional-summary level unless it has been explicitly cleared for public release.
+
+      <p>
+        This portfolio contains selected professional
+        summaries, project demonstrations, technical
+        descriptions and evaluation evidence.
+      </p>
+
+      <p>
+        Proprietary source code, confidential client
+        information, internal implementation specifications
+        and private research are not publicly distributed.
+      </p>
+
+      <p style="margin-bottom: 0">
+        Additional demonstrations and selected technical
+        review material may be available by arrangement.
+        Disclosure of confidential material is subject
+        to individual approval and appropriate
+        confidentiality arrangements.
+      </p>
+
     </div>
+
   </section>
 
   <section id="contact">
-    <h2>Interested in applied AI, LLM tooling, workflow automation, or healthcare / industrial AI?</h2>
+
+    <h2>Let's Connect</h2>
 
     <div class="contact-card">
+
       <p>
-        I am focused on practical AI engineering roles where models need to connect to real
-        software: local context, tools, retrieval, validation, workflow state, cloud delivery,
-        and operational requirements.
+        I am interested in opportunities involving applied
+        AI development, AI agent engineering, intelligent
+        automation, software development and AI-enabled
+        business solutions.
+      </p>
+
+      <p>
+        Based in Auckland, New Zealand, and open to
+        permanent, fixed-term and contract engagements.
       </p>
 
       <div class="actions">
-        <a class="button primary" href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">View CV / Resume</a>
-        <a class="button" href="mailto:jlukeskelton@gmail.com">Email me</a>
-        <a class="button" href="https://www.linkedin.com/in/josh-skelton-280696281/">LinkedIn</a>
-        <a class="button" href="https://github.com/Joshsnz">GitHub</a>
+
+        <a class="button primary"
+           href="mailto:jlukeskelton@gmail.com">
+          Email me
+        </a>
+
+        <a class="button"
+           href="cv/cv.pdf"
+           target="_blank"
+           rel="noopener noreferrer">
+          View CV / Resume
+        </a>
+
+        <a class="button"
+           href="https://www.linkedin.com/in/josh-skelton-280696281/">
+          LinkedIn
+        </a>
+
+        <a class="button"
+           href="https://github.com/Joshsnz">
+          GitHub
+        </a>
+
       </div>
+
     </div>
+
   </section>
 
   <footer>
+
     <p>
-      Links:
-      <a href="cv/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a> ·
-      <a href="https://github.com/Joshsnz">GitHub</a> ·
-      <a href="https://www.linkedin.com/in/josh-skelton-280696281/">LinkedIn</a> ·
-      <a href="mailto:jlukeskelton@gmail.com">Email</a>
+      Joshua Skelton · Auckland, New Zealand
     </p>
+
+    <p>
+
+      <a href="cv/cv.pdf"
+         target="_blank"
+         rel="noopener noreferrer">
+        CV
+      </a>
+
+      ·
+
+      <a href="https://github.com/Joshsnz">
+        GitHub
+      </a>
+
+      ·
+
+      <a href="https://www.linkedin.com/in/josh-skelton-280696281/">
+        LinkedIn
+      </a>
+
+      ·
+
+      <a href="mailto:jlukeskelton@gmail.com">
+        Email
+      </a>
+
+    </p>
+
+    <p>
+      Copyright © 2026 Joshua Skelton.
+      Last updated December 2026.
+    </p>
+
   </footer>
+
 </main>
 </body>
 </html>
